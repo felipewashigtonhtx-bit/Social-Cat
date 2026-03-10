@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCAC Volunteer Guide – Cat Enrichment</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F47C3A;
+    --orange-light: #FDF0E6;
+    --purple: #7C5CBF;
+    --purple-light: #EDE8F7;
+    --teal: #3ABFB0;
+    --teal-light: #E6F8F7;
+    --red: #E85454;
+    --green: #4CAF82;
+    --yellow: #F5C842;
+    --cream: #FFF9F2;
+    --dark: #2D1F3D;
+    --mid: #5A4775;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--purple) 0%, #5A3E99 50%, var(--orange) 100%);
+    padding: 48px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '🐱';
+    position: absolute; font-size: 200px; opacity: 0.07;
+    top: -30px; left: -30px; transform: rotate(-15deg);
+  }
+  .hero::after {
+    content: '🐾';
+    position: absolute; font-size: 150px; opacity: 0.07;
+    bottom: -20px; right: -10px; transform: rotate(15deg);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 12px; font-weight: 800; letter-spacing: 2px;
+    padding: 6px 16px; border-radius: 999px;
+    margin-bottom: 16px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(32px, 6vw, 56px);
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.88);
+    font-size: 17px; font-weight: 600;
+    max-width: 520px; margin: 0 auto;
+  }
+  .paw-row {
+    display: flex; justify-content: center; gap: 8px;
+    margin-top: 20px; font-size: 22px;
+  }
+
+  /* NAV PILLS */
+  .nav-pills {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center;
+    padding: 24px 16px 8px;
+    position: sticky; top: 0; background: var(--cream);
+    z-index: 100; border-bottom: 2px solid #ede8f7;
+  }
+  .nav-pill {
+    background: #fff; border: 2px solid var(--purple-light);
+    color: var(--purple); font-family: 'Nunito', sans-serif;
+    font-weight: 700; font-size: 13px; padding: 8px 16px;
+    border-radius: 999px; cursor: pointer; transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-pill:hover, .nav-pill.active {
+    background: var(--purple); color: #fff; border-color: var(--purple);
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 820px; margin: 0 auto;
+    padding: 40px 20px;
+    display: none;
+  }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 32px; color: var(--purple);
+    margin-bottom: 6px;
+  }
+  .section-sub {
+    font-size: 15px; color: var(--mid); font-weight: 600;
+    margin-bottom: 28px;
+  }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 580px) { .card-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: #fff; border-radius: 20px;
+    padding: 22px; box-shadow: 0 4px 20px rgba(124,92,191,0.08);
+    border: 2px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--purple-light); }
+  .card-icon { font-size: 36px; margin-bottom: 10px; }
+  .card h3 { font-family: 'Fredoka One', cursive; font-size: 20px; margin-bottom: 6px; }
+  .card p { font-size: 14px; line-height: 1.6; color: #5a5a7a; }
+
+  /* DO / DON'T */
+  .dos-donts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 580px) { .dos-donts { grid-template-columns: 1fr; } }
+
+  .do-column { background: #E8F8F0; border-radius: 20px; padding: 22px; border: 2px solid #4CAF82; }
+  .dont-column { background: #FEF0F0; border-radius: 20px; padding: 22px; border: 2px solid #E85454; }
+  .column-header {
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .do-column .column-header { color: var(--green); }
+  .dont-column .column-header { color: var(--red); }
+  .rule-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 12px; font-size: 14px; font-weight: 600; line-height: 1.5;
+  }
+  .rule-dot {
+    min-width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; margin-top: 1px; flex-shrink: 0;
+  }
+  .do-column .rule-dot { background: var(--green); color: #fff; }
+  .dont-column .rule-dot { background: var(--red); color: #fff; }
+
+  /* STRESS SCALE */
+  .fas-scale { display: flex; flex-direction: column; gap: 12px; }
+  .fas-item {
+    border-radius: 16px; padding: 16px 20px;
+    display: flex; align-items: center; gap: 16px;
+    cursor: pointer; transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+  .fas-item:hover { transform: translateX(4px); border-color: rgba(0,0,0,0.1); }
+  .fas-red { background: #FDEAEA; }
+  .fas-yellow { background: #FFFBE6; }
+  .fas-green { background: #E8F8F0; }
+  .fas-badge {
+    width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', cursive; font-size: 13px; text-align: center;
+    color: #fff; line-height: 1.2; padding: 4px;
+  }
+  .fas-red .fas-badge { background: var(--red); }
+  .fas-yellow .fas-badge { background: #D4A017; }
+  .fas-green .fas-badge { background: var(--green); }
+  .fas-content h4 { font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+  .fas-content p { font-size: 13px; color: #5a5a7a; line-height: 1.5; }
+  .fas-detail {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.2s;
+    font-size: 13px; color: #3a3a5a; line-height: 1.6;
+    padding-left: 68px;
+  }
+  .fas-detail.open { max-height: 200px; padding-bottom: 10px; }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 20px; align-items: flex-start;
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: ''; position: absolute;
+    left: 22px; top: 46px; width: 2px;
+    height: calc(100% - 10px);
+    background: linear-gradient(var(--purple-light), var(--purple-light));
+  }
+  .step-num {
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    background: var(--purple); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', cursive; font-size: 20px;
+    position: relative; z-index: 1;
+  }
+  .step-body { padding-bottom: 28px; flex: 1; }
+  .step-body h4 { font-family: 'Fredoka One', cursive; font-size: 18px; color: var(--purple); margin-bottom: 4px; }
+  .step-body p { font-size: 14px; color: #5a5a7a; line-height: 1.6; }
+
+  /* QUIZ */
+  .quiz-card {
+    background: #fff; border-radius: 24px;
+    padding: 28px; margin-bottom: 20px;
+    box-shadow: 0 4px 24px rgba(124,92,191,0.1);
+    border: 2px solid var(--purple-light);
+  }
+  .quiz-q { font-weight: 800; font-size: 17px; margin-bottom: 18px; line-height: 1.5; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    background: var(--purple-light); border: 2px solid transparent;
+    border-radius: 12px; padding: 12px 16px;
+    cursor: pointer; font-weight: 700; font-size: 14px;
+    transition: all 0.2s; display: flex; align-items: center; gap: 10px;
+  }
+  .quiz-opt:hover:not(.answered) { background: var(--purple); color: #fff; }
+  .quiz-opt.correct { background: #E8F8F0; border-color: var(--green); color: #2a6644; }
+  .quiz-opt.wrong { background: #FDEAEA; border-color: var(--red); color: #8B2020; }
+  .quiz-opt.answered { cursor: default; }
+  .quiz-feedback {
+    margin-top: 14px; padding: 12px 16px; border-radius: 12px;
+    font-size: 14px; font-weight: 700; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: #E8F8F0; color: #2a6644; }
+  .quiz-feedback.no { background: #FDEAEA; color: #8B2020; }
+  .quiz-score {
+    background: linear-gradient(135deg, var(--purple), var(--orange));
+    color: #fff; border-radius: 20px; padding: 28px;
+    text-align: center; display: none;
+  }
+  .quiz-score.show { display: block; }
+  .quiz-score h3 { font-family: 'Fredoka One', cursive; font-size: 28px; margin-bottom: 8px; }
+  .quiz-score p { font-size: 16px; opacity: 0.9; }
+  .quiz-score .big-score { font-family: 'Fredoka One', cursive; font-size: 56px; }
+  .btn {
+    background: var(--purple); color: #fff;
+    border: none; padding: 12px 28px;
+    border-radius: 999px; font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 15px; cursor: pointer;
+    transition: all 0.2s; margin-top: 16px;
+    display: inline-block;
+  }
+  .btn:hover { background: #5a3e99; transform: translateY(-2px); }
+  .btn-orange { background: var(--orange); }
+  .btn-orange:hover { background: #d4672e; }
+
+  /* PLAY TYPES */
+  .play-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .play-tab {
+    padding: 8px 20px; border-radius: 999px;
+    background: #fff; border: 2px solid var(--orange-light);
+    font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s;
+    color: var(--orange);
+  }
+  .play-tab.active, .play-tab:hover {
+    background: var(--orange); color: #fff; border-color: var(--orange);
+  }
+  .play-panel { display: none; }
+  .play-panel.active { display: block; }
+  .tip-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .tip-item {
+    background: var(--orange-light); border-radius: 14px;
+    padding: 13px 16px; font-size: 14px; font-weight: 600;
+    display: flex; gap: 10px; align-items: flex-start; line-height: 1.5;
+  }
+  .tip-item span:first-child { font-size: 18px; flex-shrink: 0; }
+
+  /* INFO BOX */
+  .info-box {
+    border-radius: 16px; padding: 18px 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+    margin-bottom: 16px; font-size: 14px; font-weight: 600; line-height: 1.6;
+  }
+  .info-box .icon { font-size: 24px; flex-shrink: 0; }
+  .info-box.purple { background: var(--purple-light); color: var(--mid); }
+  .info-box.teal { background: var(--teal-light); color: #2a6b66; }
+  .info-box.orange { background: var(--orange-light); color: #7a4018; }
+  .info-box.yellow { background: #FFFBE6; color: #7a6018; }
+
+  /* CHECKLIST */
+  .checklist { display: flex; flex-direction: column; gap: 8px; }
+  .check-item {
+    display: flex; gap: 12px; align-items: center;
+    padding: 12px 16px; border-radius: 14px;
+    background: #fff; border: 2px solid var(--purple-light);
+    cursor: pointer; transition: all 0.2s; font-weight: 600; font-size: 14px;
+  }
+  .check-item:hover { border-color: var(--purple); }
+  .check-item.done { background: #E8F8F0; border-color: var(--green); }
+  .check-box {
+    width: 24px; height: 24px; border-radius: 6px;
+    border: 2px solid #ccc; display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0; transition: all 0.2s;
+    font-size: 14px;
+  }
+  .check-item.done .check-box { background: var(--green); border-color: var(--green); color: #fff; }
+
+  /* PROGRESS */
+  .progress-bar-wrap { background: #ede8f7; border-radius: 999px; height: 8px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--orange)); border-radius: 999px; transition: width 0.4s ease; }
+
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 24px; font-size: 13px; font-weight: 600;
+  }
+  footer span { color: var(--orange); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">🐾 Volunteer Training Guide</div>
+  <h1>Welcome to the<br>Cat Enrichment Team!</h1>
+  <p>Everything you need to know to give our shelter cats a paw-some experience 🐱</p>
+  <div class="paw-row">🐾🐾🐾🐾🐾</div>
+</div>
+
+<div class="nav-pills">
+  <button class="nav-pill active" onclick="showSection('intro')">🏠 Intro</button>
+  <button class="nav-pill" onclick="showSection('playtypes')">🎾 Play Types</button>
+  <button class="nav-pill" onclick="showSection('dosdont')">✅ Do's & Don'ts</button>
+  <button class="nav-pill" onclick="showSection('stress')">😿 Stress Signs</button>
+  <button class="nav-pill" onclick="showSection('fearful')">💛 Fearful Cats</button>
+  <button class="nav-pill" onclick="showSection('checklist')">📋 Checklist</button>
+  <button class="nav-pill" onclick="showSection('quiz')">🎓 Quiz</button>
+</div>
+
+<!-- INTRO -->
+<div id="intro" class="section active">
+  <div class="section-title">Why Enrichment Matters</div>
+  <div class="section-sub">Your time with our cats makes a HUGE difference in their lives 💜</div>
+
+  <div class="info-box purple">
+    <span class="icon">💡</span>
+    <div>Social interaction IS enrichment! Each cat benefits from at least <strong>15 minutes</strong> of activity per session — on their own terms. They choose what they want!</div>
+  </div>
+
+  <div class="card-grid" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-icon">🏃</div>
+      <h3 style="color:var(--orange)">Physical</h3>
+      <p>Free play gives cats extra space to exercise, stretch, jump, and run — beyond the limits of their cage.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3 style="color:var(--purple)">Social</h3>
+      <p>Human contact — petting, brushing, and just being present — is deeply enriching for most shelter cats.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">👀</div>
+      <h3 style="color:var(--teal)">Sensory</h3>
+      <p>New sights, smells, and sounds in the Meet & Greet room provide exciting stimulation they can't get in their cage.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧩</div>
+      <h3 style="color:var(--yellow)" style="color:#a07010">Cognitive</h3>
+      <p>Food puzzles challenge their brains and let them use natural problem-solving skills.</p>
+    </div>
+  </div>
+
+  <div class="info-box teal">
+    <span class="icon">🏠</span>
+    <div>Play time also helps cats <strong>adjust to new environments</strong> — making them more likely to succeed after adoption!</div>
+  </div>
+
+  <div class="info-box orange">
+    <span class="icon">⏰</span>
+    <div><strong>Time Limits:</strong> Keep play sessions to <strong>10–15 minutes</strong> for interactions and no more than <strong>30 minutes total</strong> in the play space. Cats are sprinters — not marathon runners!</div>
+  </div>
+</div>
+
+<!-- PLAY TYPES -->
+<div id="playtypes" class="section">
+  <div class="section-title">Understanding Play Types</div>
+  <div class="section-sub">Every cat is different — read their body language to find what they love!</div>
+
+  <div class="play-tabs">
+    <button class="play-tab active" onclick="showPlay('players')">🎯 Players</button>
+    <button class="play-tab" onclick="showPlay('attention')">💕 Attention Seekers</button>
+    <button class="play-tab" onclick="showPlay('space')">🔒 Space Please</button>
+    <button class="play-tab" onclick="showPlay('all')">⭐ All of the Above</button>
+  </div>
+
+  <div id="players" class="play-panel active">
+    <div class="info-box orange">
+      <span class="icon">🎾</span>
+      <div><strong>Players</strong> may not enjoy petting but LOVE interactive play! Your job is to find their favorite toy. Always let them catch it — they need that win!</div>
+    </div>
+    <div class="tip-list">
+      <div class="tip-item"><span>🐭</span><span>Alternate the toy's speed to <strong>mimic real prey</strong> — fast dash, slow creep, sudden freeze.</span></div>
+      <div class="tip-item"><span>🏃</span><span><strong>Move the toy AWAY</strong> from the cat. Prey doesn't run toward a predator!</span></div>
+      <div class="tip-item"><span>🪄</span><span>Hide the toy behind something. Let it <strong>disappear just out of sight</strong> — they won't be able to resist.</span></div>
+      <div class="tip-item"><span>🌀</span><span>Try toys with <strong>different textures, sounds, or scents</strong> to appeal to all senses.</span></div>
+      <div class="tip-item"><span>🔄</span><span><strong>Rotate toys!</strong> Toys left out start looking like "dead prey." Swap them to keep interest high.</span></div>
+      <div class="tip-item"><span>🌙</span><span><strong>Wind down slowly</strong> in the last few minutes — slow movements, let the toy "die." This prevents overstimulation.</span></div>
+      <div class="tip-item"><span>🔴</span><span>If using a <strong>laser pointer</strong>, always end the game with a physical toy they can actually "catch."</span></div>
+    </div>
+  </div>
+
+  <div id="attention" class="play-panel">
+    <div class="info-box purple">
+      <span class="icon">💕</span>
+      <div><strong>Attention Seekers</strong> crave human connection! They may love petting, brushing, being talked to — or all three. Let them guide you.</div>
+    </div>
+    <div class="tip-list">
+      <div class="tip-item"><span>✋</span><span>Watch for the cat to <strong>move forward for more pets</strong> — that's a green light!</span></div>
+      <div class="tip-item"><span>👅</span><span>If they <strong>lick your hand</strong>, purr, or knead — they're happy and comfortable.</span></div>
+      <div class="tip-item"><span>🪮</span><span>Try gentle <strong>brushing</strong> — many cats adore it as grooming is a bonding behavior.</span></div>
+      <div class="tip-item"><span>🗣️</span><span>A <strong>soft voice</strong> can be very comforting. You don't have to be silent — just calm.</span></div>
+      <div class="tip-item"><span>🛑</span><span>Watch for <strong>tail flicking, ears rotating, or skin rippling</strong> — these mean "I'm getting overstimulated, please stop."</span></div>
+    </div>
+  </div>
+
+  <div id="space" class="play-panel">
+    <div class="info-box yellow">
+      <span class="icon">🔒</span>
+      <div><strong>"Space Please" cats</strong> are often fearful or shy. They still benefit from your presence — just from a comfortable distance. Patience is everything!</div>
+    </div>
+    <div class="tip-list">
+      <div class="tip-item"><span>🐢</span><span><strong>Go slow.</strong> Sit quietly near them without making eye contact. Let them approach YOU.</span></div>
+      <div class="tip-item"><span>🤫</span><span>Use a <strong>quiet voice</strong> and slow, gentle movements. No sudden actions.</span></div>
+      <div class="tip-item"><span>⏱️</span><span>Keep interactions <strong>very short</strong> — 2-3 minutes maximum for fearful cats.</span></div>
+      <div class="tip-item"><span>🍗</span><span>Try <strong>high-value treats</strong> placed near you to build positive associations slowly over multiple visits.</span></div>
+      <div class="tip-item"><span>😴</span><span>Always allow <strong>plenty of rest time</strong>. Rest and recovery are part of enrichment too!</span></div>
+    </div>
+  </div>
+
+  <div id="all" class="play-panel">
+    <div class="info-box teal">
+      <span class="icon">⭐</span>
+      <div>Some cats enjoy <strong>all play styles</strong>! Just like people, a cat may want something different each visit. Always read their current body language — not just what they liked last time.</div>
+    </div>
+    <div class="tip-list">
+      <div class="tip-item"><span>📖</span><span>Start each session fresh by <strong>reading body language first</strong> — don't assume they want the same thing as yesterday.</span></div>
+      <div class="tip-item"><span>🔀</span><span>Offer <strong>variety</strong> — start with play, transition to petting, see how they respond.</span></div>
+      <div class="tip-item"><span>🧠</span><span>Add a <strong>food puzzle</strong> for cognitive enrichment — a perfect bridge between active play and downtime.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DO'S & DON'TS -->
+<div id="dosdont" class="section">
+  <div class="section-title">Do's & Don'ts</div>
+  <div class="section-sub">The most important rules for keeping cats safe and happy 🐾</div>
+
+  <div class="dos-donts" style="margin-bottom:24px">
+    <div class="do-column">
+      <div class="column-header">✅ DO</div>
+      <div class="rule-item"><div class="rule-dot">✓</div><span>Always check the room is clean before bringing a cat in — when in doubt, sanitize again!</span></div>
+      <div class="rule-item"><div class="rule-dot">✓</div><span>Sanitize hands between every cat you interact with.</span></div>
+      <div class="rule-item"><div class="rule-dot">✓</div><span>Place a clean towel on your lap before cuddling — use a fresh one for each cat.</span></div>
+      <div class="rule-item"><div class="rule-dot">✓</div><span>Watch body language the <em>entire</em> time — always end interactions on a positive note.</span></div>
+      <div class="rule-item"><div class="rule-dot">✓</div><span>Support the cat's full body when carrying — front feet, back feet, and body all supported.</span></div>
+      <div class="rule-item"><div class="rule-dot">✓</div><span>Let the cat "catch" the toy — they need that win for their confidence!</span></div>
+      <div class="rule-item"><div class="rule-dot">✓</div><span>Ensure all cats are returned to their cages before your shift ends.</span></div>
+      <div class="rule-item"><div class="rule-dot">✓</div><span>Sanitize the room between each cat or group of cats.</span></div>
+      <div class="rule-item"><div class="rule-dot">✓</div><span>Notify staff if you notice eye/nasal discharge, sneezing, or other illness signs.</span></div>
+    </div>
+    <div class="dont-column">
+      <div class="column-header">❌ DON'T</div>
+      <div class="rule-item"><div class="rule-dot">✗</div><span>Don't bring a cat to free play within 3 days of arrival or 48 hours after surgery.</span></div>
+      <div class="rule-item"><div class="rule-dot">✗</div><span>Don't place a cat showing illness symptoms (sneezing, discharge) in the free play room.</span></div>
+      <div class="rule-item"><div class="rule-dot">✗</div><span>Don't let a cat dangle from your arms — it causes joint pain and extreme stress.</span></div>
+      <div class="rule-item"><div class="rule-dot">✗</div><span>Don't force interaction — if a cat doesn't want to engage, respect their choice!</span></div>
+      <div class="rule-item"><div class="rule-dot">✗</div><span>Don't play for more than 15 minutes straight or allow more than 30 minutes total.</span></div>
+      <div class="rule-item"><div class="rule-dot">✗</div><span>Don't use Rescue sanitizer spray over organic matter (fur, feces, urine) — sweep first!</span></div>
+      <div class="rule-item"><div class="rule-dot">✗</div><span>Don't put more than 4 cats on the Catio at once, or mix unfamiliar cats in the Meet & Greet room.</span></div>
+      <div class="rule-item"><div class="rule-dot">✗</div><span>Don't make changes to this procedure without Shelter Management approval.</span></div>
+    </div>
+  </div>
+
+  <div class="info-box orange">
+    <span class="icon">🧹</span>
+    <div><strong>Cleaning Order Matters!</strong> Always: Remove bedding → Sweep organic matter → THEN spray with diluted Rescue → Let sit → Wipe. Rescue does NOT sanitize when sprayed over organic material like fur or urine.</div>
+  </div>
+</div>
+
+<!-- STRESS SIGNS -->
+<div id="stress" class="section">
+  <div class="section-title">Reading Body Language</div>
+  <div class="section-sub">Click each level to learn the signs — your most important skill as a volunteer!</div>
+
+  <div class="info-box purple" style="margin-bottom:20px">
+    <span class="icon">🎯</span>
+    <div>A cat's <strong>threshold</strong> is the point where an experience becomes stressful. Your goal: keep every interaction well below that threshold so it ends positively.</div>
+  </div>
+
+  <div class="fas-scale">
+
+    <div class="fas-item fas-red" onclick="toggleFAS(this)">
+      <div class="fas-badge">FAS 5<br>🔴</div>
+      <div class="fas-content">
+        <h4>🚨 Severe – Fight / Aggression</h4>
+        <p>Offensive or defensive aggression — stop interaction immediately.</p>
+      </div>
+    </div>
+    <div class="fas-detail">
+      <strong>Offensive:</strong> Pupils constricted or dilated, ears and whiskers forward, leaning/moving forward, tail like an inverted L, may be growling, raised rump.<br><br>
+      <strong>Defensive:</strong> Ears back, pupils dilated, hunkered down, tail tight or thrashing, whiskers back, hissing, swatting.<br><br>
+      <strong>Your action:</strong> Stop all interaction. Use a towel if needed to safely return cat to kennel.
+    </div>
+
+    <div class="fas-item fas-red" onclick="toggleFAS(this)">
+      <div class="fas-badge">FAS 4<br>🔴</div>
+      <div class="fas-content">
+        <h4>🚨 Severe – Flight / Freeze / Fret</h4>
+        <p>Trying to escape, frozen in fear, or in a panic state.</p>
+      </div>
+    </div>
+    <div class="fas-detail">
+      <strong>Flight:</strong> Actively trying to escape, pupils dilated, ears and whiskers back, tail down and bottle-brushed, fleeing.<br><br>
+      <strong>Freeze/Fret:</strong> Tonic immobility (can't move), dilated pupils, body flat and tense, tail tucked, staring, increased breathing rate.<br><br>
+      <strong>Your action:</strong> Give space immediately. Do not pursue or attempt to comfort with touch.
+    </div>
+
+    <div class="fas-item fas-yellow" onclick="toggleFAS(this)">
+      <div class="fas-badge">FAS 2-3<br>🟡</div>
+      <div class="fas-content">
+        <h4>⚠️ Moderate Signs</h4>
+        <p>Building stress — reduce stimulation now before it escalates.</p>
+      </div>
+    </div>
+    <div class="fas-detail">
+      Ears further to the sides, more pupil dilation (but not fully dilated), increased respiratory rate, brow furrowed, staring at you instead of looking away, tail tight to body, possible tail tip moving, whiskers back, crouching and leaning away.<br><br>
+      <strong>Your action:</strong> Back off, slow down, reduce stimulation. Give the cat space and time.
+    </div>
+
+    <div class="fas-item fas-green" onclick="toggleFAS(this)">
+      <div class="fas-badge">FAS 1<br>🟢</div>
+      <div class="fas-content">
+        <h4>💛 Mild / Subtle Signs</h4>
+        <p>Slight discomfort — be gentle and don't push further.</p>
+      </div>
+    </div>
+    <div class="fas-detail">
+      Avoids eye contact, turns head slightly without moving body, partially dilated pupils, head held slightly down, slight brow furrowing, whiskers slightly back, ears partially to the side, tail closer to body with possible slight flicking.<br><br>
+      <strong>Your action:</strong> Ease up. Be calm and quiet. Don't initiate more interaction.
+    </div>
+
+    <div class="fas-item fas-green" onclick="toggleFAS(this)">
+      <div class="fas-badge">FAS 0-1<br>🟢</div>
+      <div class="fas-content">
+        <h4>🙂 Perked / Interested</h4>
+        <p>Curious and alert — watching but not stressed.</p>
+      </div>
+    </div>
+    <div class="fas-detail">
+      Looking directly but not intensely, tail up and winding, mouth closed with loose lips, ears perked forward, whiskers forward, slight pupil dilation.<br><br>
+      <strong>Your action:</strong> Good sign! Proceed gently and watch for continued positive body language.
+    </div>
+
+    <div class="fas-item fas-green" onclick="toggleFAS(this)">
+      <div class="fas-badge">FAS 0<br>🟢</div>
+      <div class="fas-content">
+        <h4>😊 Relaxed — You're Doing Great!</h4>
+        <p>Sleeping, neutral, or giving a friendly greeting. This is the goal!</p>
+      </div>
+    </div>
+    <div class="fas-detail">
+      <strong>Sleeping:</strong> Fully relaxed.<br>
+      <strong>Neutral:</strong> Ears neutral, brow soft, eyes soft, mouth closed with relaxed lips, body loose, tail U-shaped, normal pupils.<br>
+      <strong>Friendly greeting:</strong> Tail up and winding, may elevate rear end, ears neutral to forward, squinty eyes, may rub on you or objects.<br><br>
+      <strong>Your action:</strong> Keep it up! You're creating a wonderful experience.
+    </div>
+
+  </div>
+</div>
+
+<!-- FEARFUL CATS -->
+<div id="fearful" class="section">
+  <div class="section-title">Helping Fearful Cats</div>
+  <div class="section-sub">7 patient steps to build trust — every small win counts 💛</div>
+
+  <div class="info-box yellow" style="margin-bottom:24px">
+    <span class="icon">⚠️</span>
+    <div>Always check that the cat is <strong>eating, drinking, and using the litter box</strong> first. If not, mark "Vet Eval" in Chameleon and notify a supervisor — don't proceed until basic needs are met.</div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Meeting the Basics</h4>
+        <p>Is the cat eating, drinking, and using the litter box — even if only when no one's around? If yes, move to Step 2. If no, notify staff immediately.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Eating Around You</h4>
+        <p>Offer high-value treats during your cleaning routine. Can they eat with you nearby? If not, try different treat types — cats can be very specific!</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Eating From Your Hands</h4>
+        <p>Will the cat eat wet food off a tongue depressor? Then from your hand? Stay at this step until they're comfortable eating directly from you.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Allowing Light Touch</h4>
+        <p>Slowly reach treats toward the cat while gently scratching their head or shoulder with the other hand. Remove food and touch at the same time — they associate the good thing with being touched. Use a wand if you feel unsafe.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Allowing Pets & Scratches</h4>
+        <p>Increase duration and intensity of petting if body language stays relaxed. Continue after treats end to see if they've learned to enjoy it on its own.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h4>Seeking Attention Without Food</h4>
+        <p>Watch to see if the cat approaches you for attention without treats. When they do — it's time for Step 7!</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:var(--orange)">7</div>
+      <div class="step-body">
+        <h4>🎉 The Slow Pick-Up</h4>
+        <p>Start with treats again — this is new! Treat → reach over → treat → pick up briefly → treat. Gradually increase hold time each session until you can hold them for 30 seconds. <strong>Always watch body language!</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div id="checklist" class="section">
+  <div class="section-title">Volunteer Session Checklist</div>
+  <div class="section-sub">Tap each item as you complete it — get 100% before you leave! 🏆</div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="checkProgress" style="width:0%"></div>
+  </div>
+  <div id="checkCount" style="font-weight:700;font-size:14px;color:var(--purple);margin-bottom:20px">0 / 10 complete</div>
+
+  <div class="checklist" id="checklist">
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>✅ Check the play room is clean — if in doubt, sanitize!</span></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>🏥 Verify cat has been in Cat Adoptions 3+ days (or 3 days since arrival)</span></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>🩺 Check cat shows no signs of illness (no discharge, sneezing, excessive drool)</span></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>💉 Confirm vaccinations are verified</span></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>✋ Hold out finger for cat to sniff before handling — read body language!</span></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>🧺 Placed a clean towel on lap before cuddling (new towel per cat)</span></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>🎾 Provided play, enrichment, or calm time based on what the cat preferred today</span></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>⏰ Kept session to 30 minutes or less (or added litter box + water for longer sessions)</span></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>🧼 Sanitized the room after the session before the next cat</span></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>🏠 Returned ALL cats to their cages before ending your shift</span></div>
+  </div>
+
+  <div id="checkComplete" style="display:none;margin-top:20px">
+    <div style="background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;border-radius:20px;padding:24px;text-align:center">
+      <div style="font-size:48px;margin-bottom:8px">🎉</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:26px;margin-bottom:8px">Amazing Work!</div>
+      <div style="font-size:15px;opacity:0.9">You've completed your session checklist. Those kitties are lucky to have you!</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <div class="section-title">Knowledge Check!</div>
+  <div class="section-sub">Test what you've learned — no pressure, just learning! 🎓</div>
+
+  <div id="quizContainer">
+    <div class="quiz-card" id="q1">
+      <div class="quiz-q">1. How long should a typical play session with a cat last?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,'q1',false)">🕐 5 minutes max</div>
+        <div class="quiz-opt" onclick="answer(this,'q1',true)">🕐 10–15 minutes</div>
+        <div class="quiz-opt" onclick="answer(this,'q1',false)">🕐 30–45 minutes</div>
+        <div class="quiz-opt" onclick="answer(this,'q1',false)">🕐 As long as the cat is playing</div>
+      </div>
+      <div class="quiz-feedback" id="f1"></div>
+    </div>
+
+    <div class="quiz-card" id="q2">
+      <div class="quiz-q">2. A cat is hunkered down, tail tucked, pupils dilated, hissing. This is...</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,'q2',false)">😊 FAS 0 — Relaxed</div>
+        <div class="quiz-opt" onclick="answer(this,'q2',false)">💛 FAS 2 — Moderate stress</div>
+        <div class="quiz-opt" onclick="answer(this,'q2',true)">🚨 FAS 5 — Severe aggression (defensive)</div>
+        <div class="quiz-opt" onclick="answer(this,'q2',false)">🙂 FAS 1 — Mild/Subtle stress</div>
+      </div>
+      <div class="quiz-feedback" id="f2"></div>
+    </div>
+
+    <div class="quiz-card" id="q3">
+      <div class="quiz-q">3. Before using Rescue sanitizer, what MUST you do first?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,'q3',false)">💧 Wet the surface with water first</div>
+        <div class="quiz-opt" onclick="answer(this,'q3',true)">🧹 Remove all organic matter (fur, urine, feces) by sweeping</div>
+        <div class="quiz-opt" onclick="answer(this,'q3',false)">🕐 Wait 10 minutes after the last cat left</div>
+        <div class="quiz-opt" onclick="answer(this,'q3',false)">🧤 Put on gloves — nothing else needed</div>
+      </div>
+      <div class="quiz-feedback" id="f3"></div>
+    </div>
+
+    <div class="quiz-card" id="q4">
+      <div class="quiz-q">4. How many cats can play on the Catio at once?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,'q4',false)">🐱 2</div>
+        <div class="quiz-opt" onclick="answer(this,'q4',false)">🐱 3</div>
+        <div class="quiz-opt" onclick="answer(this,'q4',true)">🐱 4</div>
+        <div class="quiz-opt" onclick="answer(this,'q4',false)">🐱 No limit</div>
+      </div>
+      <div class="quiz-feedback" id="f4"></div>
+    </div>
+
+    <div class="quiz-card" id="q5">
+      <div class="quiz-q">5. A fearful cat has started eating treats from your hand (Step 3). What's next?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,'q5',false)">🏃 Jump straight to picking them up</div>
+        <div class="quiz-opt" onclick="answer(this,'q5',true)">🤲 Allow light touch while offering treats (Step 4)</div>
+        <div class="quiz-opt" onclick="answer(this,'q5',false)">🛑 Stop — they're ready for free play</div>
+        <div class="quiz-opt" onclick="answer(this,'q5',false)">🔁 Keep repeating Step 3 forever just to be safe</div>
+      </div>
+      <div class="quiz-feedback" id="f5"></div>
+    </div>
+
+    <div class="quiz-card" id="q6">
+      <div class="quiz-q">6. When using a toy wand, you should move it...</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,'q6',false)">➡️ Directly toward the cat at all times</div>
+        <div class="quiz-opt" onclick="answer(this,'q6',true)">⬅️ Away from the cat, varying speed and hiding it occasionally</div>
+        <div class="quiz-opt" onclick="answer(this,'q6',false)">🔄 In fast circles to keep their attention</div>
+        <div class="quiz-opt" onclick="answer(this,'q6',false)">🛑 Hold it still so they can focus</div>
+      </div>
+      <div class="quiz-feedback" id="f6"></div>
+    </div>
+
+    <div class="quiz-card" id="q7">
+      <div class="quiz-q">7. You're cuddling a cat on your lap. What should you have placed underneath them first?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,'q7',false)">📰 A sheet of paper</div>
+        <div class="quiz-opt" onclick="answer(this,'q7',false)">🧴 Hand sanitizer on your clothes</div>
+        <div class="quiz-opt" onclick="answer(this,'q7',true)">🏳️ A large clean towel (fresh for each cat)</div>
+        <div class="quiz-opt" onclick="answer(this,'q7',false)">Nothing — it's fine!</div>
+      </div>
+      <div class="quiz-feedback" id="f7"></div>
+    </div>
+  </div>
+
+  <div class="quiz-score" id="quizScore">
+    <div class="big-score" id="scoreBig"></div>
+    <h3 id="scoreTitle"></h3>
+    <p id="scoreMsg"></p>
+    <button class="btn btn-orange" onclick="resetQuiz()" style="margin-top:16px">🔄 Try Again</button>
+  </div>
+
+  <div id="submitWrap" style="text-align:center;margin-top:10px">
+    <button class="btn" onclick="scoreQuiz()">Check My Score 🎓</button>
+  </div>
+</div>
+
+<footer>
+  Made with 💜 for the volunteers of <span>League City Animal Care</span> — Saving pets. Serving our community.
+</footer>
+
+<script>
+  const answers = { q1: false, q2: false, q3: false, q4: false, q5: false, q6: false, q7: false };
+  const feedback = {
+    q1: { ok: "Correct! 10–15 minutes is ideal. Cats are sprinters — longer sessions can cause overstimulation.", no: "Not quite! Aim for 10–15 minutes. Cats are sprinters — too long causes overstimulation." },
+    q2: { ok: "Exactly right! This is FAS 5 defensive aggression — stop interaction and use a towel if needed to safely return the cat.", no: "This is actually FAS 5 — severe defensive aggression. Those are serious stress signals — stop interaction immediately!" },
+    q3: { ok: "Perfect! Rescue doesn't sanitize when sprayed over organic matter. Always sweep first!", no: "Always sweep/remove ALL organic matter first. Rescue cannot sanitize through fur, urine, or feces." },
+    q4: { ok: "Right! No more than 4 cats on the Catio at one time.", no: "The limit is 4 cats on the Catio at once. The Meet & Greet room is only for cats already familiar with each other." },
+    q5: { ok: "Correct! Step 4 is allowing light touch — slowly introducing petting while the positive treat association is fresh.", no: "After Step 3 (eating from hand) comes Step 4: allowing light touch while offering treats to build positive associations." },
+    q6: { ok: "Yes! Move the toy AWAY — prey doesn't run toward a predator. Vary speed and let it disappear for extra excitement.", no: "Move the toy away from the cat and vary the speed! Prey doesn't run toward a predator. Hiding it briefly makes it irresistible." },
+    q7: { ok: "Exactly! A clean towel prevents germ transfer between cats. Use a fresh one for every cat you cuddle.", no: "Always place a large clean towel on your lap first — and use a fresh towel for each cat to prevent spreading germs!" }
+  };
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showPlay(id) {
+    document.querySelectorAll('.play-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.play-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleFAS(el) {
+    const detail = el.nextElementSibling;
+    detail.classList.toggle('open');
+  }
+
+  function toggleCheck(item) {
+    item.classList.toggle('done');
+    item.querySelector('.check-box').textContent = item.classList.contains('done') ? '✓' : '';
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const items = document.querySelectorAll('.check-item');
+    const done = document.querySelectorAll('.check-item.done').length;
+    const pct = Math.round((done / items.length) * 100);
+    document.getElementById('checkProgress').style.width = pct + '%';
+    document.getElementById('checkCount').textContent = done + ' / ' + items.length + ' complete';
+    document.getElementById('checkComplete').style.display = done === items.length ? 'block' : 'none';
+  }
+
+  function answer(el, qId, correct) {
+    const opts = el.closest('.quiz-options').querySelectorAll('.quiz-opt');
+    if (el.classList.contains('answered')) return;
+    opts.forEach(o => o.classList.add('answered'));
+    el.classList.add(correct ? 'correct' : 'wrong');
+    answers[qId] = correct;
+    const fb = document.getElementById('f' + qId.slice(1));
+    fb.textContent = (correct ? '✅ ' : '❌ ') + feedback[qId][correct ? 'ok' : 'no'];
+    fb.className = 'quiz-feedback show ' + (correct ? 'ok' : 'no');
+  }
+
+  function scoreQuiz() {
+    const score = Object.values(answers).filter(Boolean).length;
+    const total = Object.keys(answers).length;
+    const scoreEl = document.getElementById('quizScore');
+    document.getElementById('scoreBig').textContent = score + '/' + total;
+    const msgs = [
+      [0,3, "Keep learning! Review the sections above — you've got this! 💪"],
+      [4,5, "Nice work! A couple more reviews and you'll be an expert! 🌟"],
+      [6,6, "Almost perfect! You're ready to make a real difference! 🐾"],
+      [7,7, "PURR-FECT SCORE! You're going to be an incredible volunteer! 🎉🐱"]
+    ];
+    const [,, msg] = msgs.find(([min, max]) => score >= min && score <= max) || msgs[0];
+    const titles = ["Keep Studying!", "Good Effort!", "Almost There!", "Cat Expert!"];
+    document.getElementById('scoreTitle').textContent = titles[Math.min(Math.floor(score/2), 3)];
+    document.getElementById('scoreMsg').textContent = msg;
+    scoreEl.classList.add('show');
+    document.getElementById('submitWrap').style.display = 'none';
+  }
+
+  function resetQuiz() {
+    Object.keys(answers).forEach(k => answers[k] = false);
+    document.querySelectorAll('.quiz-opt').forEach(o => {
+      o.classList.remove('correct','wrong','answered');
+    });
+    document.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+    document.getElementById('quizScore').classList.remove('show');
+    document.getElementById('submitWrap').style.display = 'block';
+  }
+</script>
+</body>
+</html>
